@@ -1,0 +1,56 @@
+html, body {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background-color: white;
+    
+}
+
+.container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: 100vh;
+}
+
+.darkBtn, .redBtn {
+    margin: 20px;
+    padding: 10px;
+    font-size: 18px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    cursor: pointer;
+    border-radius:10px;
+    border: none;
+    background-color: black;
+    color: white;
+}
+
+.darkBtn:hover{
+    background-color: black;
+    animation: background-color .5s ease-in-out;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+  
+}
+
+.redBtn:hover{
+    background-color: red;
+    animation: background-color .5s ease-in-out;
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+  
+}
+h1{
+    color: black;
+    font-weight: bold;
+}
+
+.darkBtn {
+    background-color: black;
+    color: white;
+}
