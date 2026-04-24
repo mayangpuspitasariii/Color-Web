@@ -1,61 +1,78 @@
- let body = document.body;
- let info = document.getElementById("info")
- let mode = document.getElementById("mode")
- let home = document.getElementById("home")
+let body = document.body;
+let info = document.getElementById("info")
+let mode = document.getElementById("mode")
+let home = document.getElementById("home")
+
+const themes = ["dark","red","green","blue","purple","yellow"]
 
 const darkLimit = 5;
-const redLimit = 1;
 let darkCounter = 0;
-let darkRemainingLeft;
+let darkRemainingLeft = darkLimit;
 
 
+
+const resetThemes = () => {
+    body.classList.remove(...themes)
+}
 
 const darkMode = () => {
-    
-    if(darkRemainingLeft == 1) {
-        info.textContent = " Jatah Fitur Darkmode Anda Sudah Habis"
-        mode.style.display = "none"
-        home.textContent = "Restart" 
-        return;
-    }
-    darkCounter += 1;
-    darkRemainingLeft = darkLimit - darkCounter;
 
-    // render ke info 
-    info.textContent = `Darkmode di pakai ${darkCounter}x, tersisa ${darkRemainingLeft}`
-    body.classList.toggle("dark")
+    if(darkRemainingLeft == 0) {
+        info.textContent = "Jatah Fitur Darkmode Anda Sudah Habis"
+        mode.style.display = "none"
+        home.textContent = "Restart"
+        return
+    }
+
+    
+    if(body.classList.contains("dark")) {
+        resetThemes()
+        info.textContent = "Light Mode Sedang Digunakan"
+        mode.textContent = "Dark Mode"
+        return
+    }
+
+    resetThemes()
+
+    darkCounter += 1
+    darkRemainingLeft = darkLimit - darkCounter
+
+    info.textContent = `Darkmode dipakai ${darkCounter}x, tersisa ${darkRemainingLeft}`
+
+    body.classList.add("dark")
+    mode.textContent = "Light Mode"
 }
 
 const reRender = () => {
-    location.reload();
+    location.reload()
 }
 
 const redMode = () => {
-    
-    info.textContent = `Red Mode Sedang Digunakan`
-    body.classList.toggle("red")
+    resetThemes()
+    info.textContent = "Red Mode Sedang Digunakan"
+    body.classList.add("red")
 }
 
 const blueMode = () => {
-    info.textContent = `Blue Mode Sedang Digunakan`
-    body.classList.toggle("blue")
+    resetThemes()
+    info.textContent = "Blue Mode Sedang Digunakan"
+    body.classList.add("blue")
 }
 
 const greenMode = () => {
-    info.textContent = `Green Mode Sedang Digunakan`
-    body.classList.toggle("green")
+    resetThemes()
+    info.textContent = "Green Mode Sedang Digunakan"
+    body.classList.add("green")
 }
 
 const purpleMode = () => {
-    info.textContent = `Purple Mode Sedang Digunakan`
-    body.classList.toggle("purple")
+    resetThemes()
+    info.textContent = "Purple Mode Sedang Digunakan"
+    body.classList.add("purple")
 }
 
 const yellowMode = () => {
-    info.textContent = `Yellow Mode Sedang Digunakan`
-    body.classList.toggle("yellow")
+    resetThemes()
+    info.textContent = "Yellow Mode Sedang Digunakan"
+    body.classList.add("yellow")
 }
-
-
-
-darkMode()
