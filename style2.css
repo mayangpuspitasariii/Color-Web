@@ -5,22 +5,33 @@ html, body {
 
 body {
     background-color: white;
-    
 }
 
 .container{
     display: flex;
     align-items: center;
     justify-content: center;
-    width: auto;
+    flex-direction: column;
     height: 100vh;
 }
 
+.dark{
+    background-color: black;
+}
+
+.red{
+    background-color: red;
+}
+
+.dark h1{
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
 .darkBtn, .redBtn {
     margin: 20px;
     padding: 10px;
     font-size: 18px;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     cursor: pointer;
     border-radius:10px;
     border: none;
@@ -29,28 +40,15 @@ body {
 }
 
 .darkBtn:hover{
-    background-color: black;
-    animation: background-color .5s ease-in-out;
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-  
+    background-color: #333;
 }
 
 .redBtn:hover{
     background-color: red;
-    animation: background-color .5s ease-in-out;
-    color: black;
-    font-size: 18px;
-    font-weight: bold;
-  
+    color: white;
 }
+
 h1{
     color: black;
     font-weight: bold;
-}
-
-.darkBtn {
-    background-color: black;
-    color: white;
 }
